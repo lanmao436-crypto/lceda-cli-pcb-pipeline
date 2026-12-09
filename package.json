@@ -1,0 +1,16 @@
+{
+  "name": "lceda-cli-pcb-pipeline",
+  "version": "1.0.0",
+  "description": "用嘉立创EDA专业版内置 CLI 把 JSON 电路规格自动跑成可下单的 PCB",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/offline.js",
+    "e2e": "node tests/e2e.js designs/breathing-light-555.json && node tests/e2e.js designs/usbc-dual-led.json && node tests/e2e.js designs/ldr-night-light.json"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "sharp": "^0.35.6"
+  }
+}

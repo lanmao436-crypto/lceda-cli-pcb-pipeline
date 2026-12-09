@@ -1,0 +1,5 @@
+node_modules/
+tmp/
+vendor/
+docs/cli-for-ai.md
+*.log
