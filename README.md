@@ -7,15 +7,21 @@
 
 > 参赛话题：`#嘉立创EDA AI生态热身赛`
 
-## 跑出来的东西
+## 三个测试案例与预期结果
 
-| 案例 | 器件 | 导线 | 网络 | 板框 | 走线段 / 过孔 / 焊盘 | 飞线 | PCB DRC |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 锂电池供电 555 呼吸灯（Type-C 充电） | 23 | 73 | 18 | 50×35 mm | 232 / 23 / 81 | 0 | 0 违规 |
-| Type-C 供电双 LED 板 | 7 | 22 | 6 | 25×20 mm | 66 / 2 / 28 | 0 | 0 违规 |
-| Type-C 供电光敏夜灯板 | 9 | 27 | 7 | 30×25 mm | 71 / 0 / 33 | 0 | 0 违规 |
+每个案例都能用 `node tests/e2e.js designs/<案例>.json` 独立跑完，预期结果是 **10 项断言全部 PASS、末尾输出「全部通过」**。
+
+| 案例 | 规格文件 | 器件 | 导线 / 悬空脚 | 网络 | 板框 | 走线段 / 过孔 / 焊盘 | 飞线 | PCB DRC | Gerber |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 锂电池供电 555 呼吸灯（Type-C 充电） | `designs/breathing-light-555.json` | 23 | 73 / 8 | 18 | 50×35 mm | 232 / 23 / 81 | 0 | 0 违规 | 267 231 B |
+| Type-C 供电双 LED 板 | `designs/usbc-dual-led.json` | 7 | 22 / 6 | 6 | 25×20 mm | 66 / 2 / 28 | 0 | 0 违规 | 94 317 B |
+| Type-C 供电光敏夜灯板 | `designs/ldr-night-light.json` | 9 | 27 / 6 | 7 | 30×25 mm | 71 / 0 / 33 | 0 | 0 违规 | 112 946 B |
+
+三个案例覆盖了三种不同的电路形态：模拟定时（555 + RC 充放电）、纯电平驱动（USB-C CC 下拉 + LED）、
+模拟分压阈值判断（光敏电阻分压 + MOS 开关）。三者共用同一条流水线、同一份规格格式，差异只在 JSON。
 
 每个案例都产出了 Gerber 压缩包、BOM、贴片坐标文件，见 `out/<案例>-export/`。
+Gerber 里除常规层与钻孔文件外，还带 `Fabrication_Colorful*` 彩色板制造层，可直接用于彩色 PCB 打样。
 逐项验收标准与实测证据见 [docs/目标验收表.md](docs/目标验收表.md)。
 
 ## 环境要求
@@ -23,6 +29,14 @@
 - Windows + 嘉立创EDA专业版桌面客户端（本仓库在 **4.1.117.3627a1cf** 上验证），**半离线模式**，本地工程
 - Node.js ≥ 18
 - Git Bash（PowerShell 抓不到这个客户端的 stdout）
+
+安装步骤：
+
+```bash
+npm install
+```
+
+`sharp` 与 `@ffmpeg-installer/ffmpeg` 只在生成演示视频时用到，跑流水线和测试不需要它们。
 
 两个环境变量可以覆盖默认路径：
 
@@ -135,18 +149,32 @@ node tests/e2e.js designs/ldr-night-light.json
 
 三个案例各自的 e2e 结果：全部 10 项 PASS。
 
+## 演示视频
+
+```bash
+node tools/media.js          # 输出 out/demo.mp4
+```
+
+视频由 `tools/media.js` 生成：把 `out/<案例>-media/` 里的原理图与 PCB 截图、
+真实终端输出和实测数据排成幻灯片，用 `sharp` 渲染、`ffmpeg` 编码。
+素材由 `node tools/build.js <spec> media` 从 EDA 导出。
+
 ## 目录结构
 
 ```
 tools/build.js          流水线主体，13 个阶段
+tools/media.js          演示视频合成
 designs/*.json          3 份电路规格
 tests/offline.js        离线自检
 tests/e2e.js            端到端测试
-out/                    每个阶段的原始返回 + 导出的 Gerber/BOM/坐标
+out/                    每个阶段的原始返回 + 导出的 Gerber/BOM/坐标 + 演示视频
 docs/目标验收表.md      验收标准与实测证据
 ```
 
 ## 已知限制
 
-- 3D 光追渲染在无头环境下可能不可用（`pcb_RayTracerEngine.init()` 返回 `undefined`），流水线会自动跳过
+- 3D 光追渲染在无头环境下不可用：`pcb_RayTracerEngine.init()` 实测 30 秒内不返回，
+  流水线按超时跳过，Gerber 照常导出
+- 截图与光追这类 API 在无头环境下可能永不返回，所以 `media` 阶段给每个调用都套了 JS 侧超时，
+  一个卡住不会拖死整个阶段
 - 流水线只产出制造文件，不负责下单；打板需在嘉立创下单平台完成

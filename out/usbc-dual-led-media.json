@@ -1,0 +1,31 @@
+[
+  {
+    "tag": "schematic",
+    "size": 223252,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-media\\usbc-dual-led-schematic.png"
+  },
+  {
+    "tag": "schematicCanvas",
+    "size": 78038,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-media\\usbc-dual-led-schematicCanvas.png"
+  },
+  {
+    "tag": "pcbCanvas",
+    "size": 145603,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-media\\usbc-dual-led-pcbCanvas.png"
+  },
+  {
+    "tag": "pcb3d",
+    "rayTracer": "unavailable"
+  },
+  {
+    "tag": "pcb3d",
+    "timedOut": [
+      "rayTracerInit"
+    ]
+  },
+  {
+    "tag": "pcb3d",
+    "err": "undefined"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "tag": "schematic",
+    "size": 507557,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-media\\breathing-light-555-schematic.png"
+  },
+  {
+    "tag": "schematicCanvas",
+    "size": 165998,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-media\\breathing-light-555-schematicCanvas.png"
+  },
+  {
+    "tag": "pcbCanvas",
+    "size": 186942,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-media\\breathing-light-555-pcbCanvas.png"
+  },
+  {
+    "tag": "pcb3d",
+    "rayTracer": "unavailable"
+  },
+  {
+    "tag": "pcb3d",
+    "timedOut": [
+      "rayTracerInit"
+    ]
+  },
+  {
+    "tag": "pcb3d",
+    "err": "undefined"
+  }
+]

@@ -30,7 +30,7 @@ function invoke(session, code, timeout = 180000, tag = 'invoke') {
   fs.mkdirSync(TMP, { recursive: true });
   const file = path.join(TMP, `${tag}.js`);
   fs.writeFileSync(file, code);
-  const res = runCli(['invoke', '--session', session, '--code-file', file, '--timeout', String(timeout)]);
+  const res = runCli(['invoke', '--session', session, '--code-file', file, '--timeout', String(timeout)], { timeout: timeout + 30000 });
   if (!res.ok) throw new Error(`invoke failed: ${JSON.stringify(res.error)}`);
   return res.value;
 }
@@ -392,51 +392,63 @@ await eda.sch_SourceDocument.waitForPersistReady({ projectId, timeoutMs: 60000 }
 return out;`;
 }
 
-function mediaCode(spec) {
+function mediaCode(spec, only) {
+  const target = only === 'schematic'
+    ? `await openDoc(page.uuid);
+const f = await guard('getPngFile', eda.sch_ManufactureData.getPngFile(${JSON.stringify(spec.name + '-schematic')}, { width: 2400 }));
+out.image = f ? { size: f.size, b64: await toB64(f) } : null;`
+    : only === 'schematicCanvas'
+    ? `const tab = await openDoc(page.uuid);
+const f = await guard('getCurrentRenderedAreaImage', eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab));
+out.image = f ? { size: f.size, b64: await toB64(f) } : null;`
+    : only === 'pcbCanvas'
+    ? `const tab = await openDoc(board.pcb.uuid);
+try { await eda.pcb_Document.zoomToBoardOutline(); } catch (e) { out.zoomErr = String(e && e.message ? e.message : e); }
+await sleep(2000);
+const f = await guard('getCurrentRenderedAreaImage', eda.dmt_EditorControl.getCurrentRenderedAreaImage(tab));
+out.image = f ? { size: f.size, b64: await toB64(f) } : null;`
+    : `const tab = await openDoc(board.pcb.uuid);
+const rt = await guard('rayTracerInit', eda.pcb_RayTracerEngine.init());
+out.rayTracer = rt === undefined ? 'unavailable' : 'ok';
+if (rt !== undefined) {
+  await sleep(8000);
+  const f = await guard('rayTracerExport', eda.pcb_RayTracerEngine.exportImage());
+  out.image = f ? { size: f.size, b64: await toB64(f) } : null;
+  try { await eda.pcb_RayTracerEngine.dispose(); } catch (e) {}
+}`;
+
   return `${identityBlock()}
-const out = { images: [] };
+const out = { tag: ${JSON.stringify(only)} };
 const toB64 = async (blob) => {
   const bytes = new Uint8Array(await blob.arrayBuffer());
   let bin = '';
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   return btoa(bin);
 };
-const grab = async (tag, p) => {
+// 这些 API 在无头环境下可能永不返回，必须自带超时，否则整个 invoke 会被拖死
+const guard = async (name, promise, ms = 30000) => {
+  let timer;
+  const timeout = new Promise(res => { timer = setTimeout(() => res(undefined), ms); });
   try {
-    const f = await p;
-    if (!f) { out.images.push({ tag, err: 'undefined' }); return; }
-    out.images.push({ tag, size: f.size, b64: await toB64(f) });
-  } catch (e) { out.images.push({ tag, err: String(e && e.message ? e.message : e) }); }
+    const v = await Promise.race([promise, timeout]);
+    if (v === undefined) out.timedOut = (out.timedOut || []).concat(name);
+    return v;
+  } catch (e) {
+    out.err = (out.err || []).concat(name + ': ' + String(e && e.message ? e.message : e));
+    return undefined;
+  } finally { clearTimeout(timer); }
 };
-
+const openDoc = async (uuid) => {
+  const tab = await eda.dmt_EditorControl.openDocument(uuid);
+  await eda.dmt_EditorControl.waitForDocumentReady(uuid, 30000);
+  await sleep(3000);
+  return tab;
+};
 const boards = await eda.dmt_Board.getAllBoardsInfo();
 const board = boards.find(b => b.pcb && b.pcb.uuid) || boards[0];
 const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
 const page = pages.find(p => p.name === pageName) || pages[0];
-out.page = { name: page.name, uuid: page.uuid };
-
-const schTab = await eda.dmt_EditorControl.openDocument(page.uuid);
-await eda.dmt_EditorControl.waitForDocumentReady(page.uuid, 60000);
-await sleep(3000);
-await grab('schematic', eda.sch_ManufactureData.getPngFile(${JSON.stringify(spec.name + '-schematic')}, { width: 2400 }));
-await grab('schematicCanvas', eda.dmt_EditorControl.getCurrentRenderedAreaImage(schTab));
-
-const pcbTab = await eda.dmt_EditorControl.openDocument(board.pcb.uuid);
-await eda.dmt_EditorControl.waitForDocumentReady(board.pcb.uuid, 60000);
-await sleep(3000);
-try { await eda.pcb_Document.zoomToBoardOutline(); } catch (e) { out.zoomErr = String(e && e.message ? e.message : e); }
-await sleep(2000);
-await grab('pcbCanvas', eda.dmt_EditorControl.getCurrentRenderedAreaImage(pcbTab));
-
-try {
-  const rt = await eda.pcb_RayTracerEngine.init();
-  out.rayTracer = rt === undefined ? 'unavailable' : 'ok';
-  if (rt !== undefined) {
-    await sleep(8000);
-    await grab('pcb3d', eda.pcb_RayTracerEngine.exportImage());
-    await eda.pcb_RayTracerEngine.dispose();
-  }
-} catch (e) { out.rayErr = String(e && e.message ? e.message : e); }
+${target}
 return out;`;
 }
 
@@ -535,6 +547,28 @@ function main() {
     return;
   }
 
+  if (phase === 'media') {
+    const dir = path.join(OUT, `${spec.name}-media`);
+    fs.mkdirSync(dir, { recursive: true });
+    const summary = [];
+    for (const tag of ['schematic', 'schematicCanvas', 'pcbCanvas', 'pcb3d']) {
+      let value;
+      try { value = invoke(session, mediaCode(spec, tag), 120000, 'build-media-' + tag); }
+      catch (e) { summary.push({ tag, err: String(e.message).slice(0, 300) }); continue; }
+      if (value.rayTracer) summary.push({ tag, rayTracer: value.rayTracer });
+      if (value.zoomErr) summary.push({ tag, zoomErr: value.zoomErr });
+      if (value.timedOut) summary.push({ tag, timedOut: value.timedOut });
+      if (value.err) summary.push({ tag, err: value.err });
+      if (!value.image) { summary.push({ tag, err: 'undefined' }); continue; }
+      const target = path.join(dir, `${spec.name}-${tag}.png`);
+      fs.writeFileSync(target, Buffer.from(value.image.b64, 'base64'));
+      summary.push({ tag, size: value.image.size, path: target });
+    }
+    writeJson(path.join(OUT, `${spec.name}-media.json`), summary);
+    console.log(JSON.stringify(summary, null, 2));
+    return;
+  }
+
   const code = phase === 'place' ? placeCode(spec)
     : phase === 'clean' ? cleanCode()
     : phase === 'wire' ? wireCode(spec)
@@ -544,24 +578,9 @@ function main() {
     : phase === 'route' ? routeCode()
     : phase === 'pcbverify' ? pcbVerifyCode()
     : phase === 'export' ? exportCode(spec)
-    : phase === 'media' ? mediaCode(spec)
     : null;
   if (!code) { console.error('unknown phase: ' + phase); process.exit(2); }
   const value = invoke(session, code, 900000, 'build-' + phase);
-  if (phase === 'media') {
-    const dir = path.join(OUT, `${spec.name}-media`);
-    fs.mkdirSync(dir, { recursive: true });
-    const summary = [];
-    for (const f of value.images || []) {
-      if (f.err) { summary.push({ tag: f.tag, err: f.err }); continue; }
-      const target = path.join(dir, `${spec.name}-${f.tag}.png`);
-      fs.writeFileSync(target, Buffer.from(f.b64, 'base64'));
-      summary.push({ tag: f.tag, size: f.size, path: target });
-    }
-    writeJson(path.join(OUT, `${spec.name}-media.json`), { rayTracer: value.rayTracer, rayErr: value.rayErr, zoomErr: value.zoomErr, images: summary });
-    console.log(JSON.stringify({ rayTracer: value.rayTracer, rayErr: value.rayErr, zoomErr: value.zoomErr, images: summary }, null, 2));
-    return;
-  }
   if (phase === 'export') {
     const dir = path.join(OUT, `${spec.name}-export`);
     fs.mkdirSync(dir, { recursive: true });

@@ -1,0 +1,31 @@
+[
+  {
+    "tag": "schematic",
+    "size": 191924,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\ldr-night-light-media\\ldr-night-light-schematic.png"
+  },
+  {
+    "tag": "schematicCanvas",
+    "size": 79047,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\ldr-night-light-media\\ldr-night-light-schematicCanvas.png"
+  },
+  {
+    "tag": "pcbCanvas",
+    "size": 130924,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\ldr-night-light-media\\ldr-night-light-pcbCanvas.png"
+  },
+  {
+    "tag": "pcb3d",
+    "rayTracer": "unavailable"
+  },
+  {
+    "tag": "pcb3d",
+    "timedOut": [
+      "rayTracerInit"
+    ]
+  },
+  {
+    "tag": "pcb3d",
+    "err": "undefined"
+  }
+]
