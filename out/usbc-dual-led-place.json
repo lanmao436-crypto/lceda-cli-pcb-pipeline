@@ -1,0 +1,54 @@
+{
+  "placed": [
+    {
+      "ref": "J1",
+      "lcsc": "C165948",
+      "device": "TYPE-C-31-M-12",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "a32432e0bdfa536f"
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C269716",
+      "device": "RMC06035.1K1%N",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "498051baf85284e9"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C269716",
+      "device": "RMC06035.1K1%N",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "6469f5ffd194a01b"
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C107696",
+      "device": "RC0603FR-07220RL",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "8efd5c00c6fc8301"
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C2889166",
+      "device": "EC04-0805QRC/E-AV",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "432e3209c8f73dd4"
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C107696",
+      "device": "RC0603FR-07220RL",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "a3b4959815ff46e4"
+    },
+    {
+      "ref": "D2",
+      "lcsc": "C2843416",
+      "device": "GTG1608SYGC",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "f8ab587141763e15"
+    }
+  ],
+  "failed": []
+}

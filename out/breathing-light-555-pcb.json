@@ -1,0 +1,20 @@
+{
+  "pcbUuid": "7c440a72d63da5fe",
+  "board": "Board1",
+  "imported": true,
+  "compCount": 23,
+  "compExtent": {
+    "minX": 57.53099999999989,
+    "minY": -2062.2348999999945,
+    "maxX": 2220.443000041015,
+    "maxY": -239.641399999999
+  },
+  "boardSizeMil": {
+    "W": 1968.5039,
+    "H": 1377.9528,
+    "x0": 155,
+    "y0": -1840
+  },
+  "outlineCreated": "4fcc238236b2afb9",
+  "outlineCount": 1
+}

@@ -1,0 +1,50 @@
+{
+  "jobId": "autoroute-1",
+  "state": "completed",
+  "progress": 100,
+  "error": null,
+  "positions": [
+    {
+      "ref": "D1",
+      "x": 796,
+      "y": -1146,
+      "layer": 1
+    },
+    {
+      "ref": "D2",
+      "x": 280,
+      "y": -1073,
+      "layer": 1
+    },
+    {
+      "ref": "J1",
+      "x": 540,
+      "y": -1195,
+      "layer": 1
+    },
+    {
+      "ref": "R1",
+      "x": 530,
+      "y": -1396,
+      "layer": 1
+    },
+    {
+      "ref": "R2",
+      "x": 297,
+      "y": -1396,
+      "layer": 1
+    },
+    {
+      "ref": "R3",
+      "x": 375,
+      "y": -1396,
+      "layer": 1
+    },
+    {
+      "ref": "R4",
+      "x": 452,
+      "y": -1396,
+      "layer": 1
+    }
+  ]
+}

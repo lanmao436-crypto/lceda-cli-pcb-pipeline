@@ -1,0 +1,20 @@
+[
+  {
+    "tag": "gerber",
+    "name": "usbc-dual-led-Gerber.zip",
+    "size": 94317,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-export\\usbc-dual-led-Gerber.zip"
+  },
+  {
+    "tag": "bom",
+    "name": "usbc-dual-led-BOM.csv",
+    "size": 920,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-export\\usbc-dual-led-BOM.csv"
+  },
+  {
+    "tag": "pnp",
+    "name": "usbc-dual-led-PickAndPlace.csv",
+    "size": 3068,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-export\\usbc-dual-led-PickAndPlace.csv"
+  }
+]

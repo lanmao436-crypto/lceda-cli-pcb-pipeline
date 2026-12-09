@@ -1,0 +1,12 @@
+{
+  "components": 9,
+  "polylines": 1,
+  "lines": 71,
+  "vias": 0,
+  "pads": 33,
+  "ratlineTotal": 0,
+  "ratlines": [],
+  "drcPassed": true,
+  "drcCount": 0,
+  "drc": []
+}
