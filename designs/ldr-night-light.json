@@ -1,0 +1,31 @@
+{
+  "name": "ldr-night-light",
+  "title": "Type-C 供电光敏夜灯板",
+  "project": { "friendlyName": "光敏夜灯", "projectName": "LdrNightLight" },
+  "components": [
+    { "ref": "J1", "lcsc": "C165948",  "x": 200, "y": 620, "role": "Type-C 16P 母座" },
+    { "ref": "R1", "lcsc": "C269716",  "x": 80,  "y": 450, "role": "CC1 下拉 5.1k" },
+    { "ref": "R2", "lcsc": "C269716",  "x": 80,  "y": 370, "role": "CC2 下拉 5.1k" },
+    { "ref": "R3", "lcsc": "C176147",  "x": 520, "y": 560, "role": "分压上拉 47k" },
+    { "ref": "R5", "lcsc": "C125627",  "x": 520, "y": 420, "role": "光敏电阻 GL5528" },
+    { "ref": "Q1", "lcsc": "C20917",   "x": 760, "y": 420, "role": "AO3400A 驱动 MOS" },
+    { "ref": "R4", "lcsc": "C107696",  "x": 760, "y": 560, "role": "LED 限流 220R" },
+    { "ref": "D1", "lcsc": "C2889166", "x": 980, "y": 560, "role": "夜灯 LED 红" },
+    { "ref": "C1", "lcsc": "C125205",  "x": 980, "y": 420, "role": "VBUS 去耦 100nF" }
+  ],
+  "nets": {
+    "J1.A1B12": "GND", "J1.A4B9": "VBUS", "J1.B4A9": "VBUS", "J1.B1A12": "GND",
+    "J1.1": "GND", "J1.2": "GND", "J1.3": "GND", "J1.4": "GND",
+    "J1.A5": "CC1", "J1.B5": "CC2",
+    "R1.1": "CC1", "R1.2": "GND", "R2.1": "CC2", "R2.2": "GND",
+    "R3.1": "VBUS", "R3.2": "GATE",
+    "R5.1": "GATE", "R5.2": "GND",
+    "Q1.1": "GATE", "Q1.2": "GND", "Q1.3": "LED_C",
+    "R4.1": "VBUS", "R4.2": "LED_A",
+    "D1.2": "LED_A", "D1.1": "LED_C",
+    "C1.1": "VBUS", "C1.2": "GND"
+  },
+  "noConnect": ["J1.B8", "J1.B7", "J1.A6", "J1.A7", "J1.B6", "J1.A8"],
+  "board": { "widthMm": 30, "heightMm": 25 },
+  "stubLength": 20
+}

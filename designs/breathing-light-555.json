@@ -1,0 +1,75 @@
+{
+  "name": "breathing-light-555",
+  "title": "锂电池供电 555 呼吸灯板（Type-C 充电）",
+  "project": {
+    "friendlyName": "555呼吸灯",
+    "projectName": "BreathingLight555"
+  },
+  "components": [
+    { "ref": "J1",  "lcsc": "C165948",  "x": 150,  "y": 620, "role": "Type-C 16P 母座" },
+    { "ref": "R1",  "lcsc": "C269716",  "x": 80,   "y": 440, "role": "CC1 下拉 5.1k" },
+    { "ref": "R2",  "lcsc": "C269716",  "x": 80,   "y": 360, "role": "CC2 下拉 5.1k" },
+    { "ref": "U1",  "lcsc": "C382139",  "x": 420,  "y": 620, "role": "TP4056 充电管理" },
+    { "ref": "R3",  "lcsc": "C2904521", "x": 250,  "y": 500, "role": "PROG 4.7k（约 250mA）" },
+    { "ref": "R4",  "lcsc": "C22548",   "x": 650,  "y": 720, "role": "充电指示限流 1k" },
+    { "ref": "D1",  "lcsc": "C2889166", "x": 830,  "y": 720, "role": "充电指示 LED 红" },
+    { "ref": "R5",  "lcsc": "C22548",   "x": 650,  "y": 600, "role": "充满指示限流 1k" },
+    { "ref": "D2",  "lcsc": "C2843416", "x": 830,  "y": 600, "role": "充满指示 LED 绿" },
+    { "ref": "J2",  "lcsc": "C7542150", "x": 420,  "y": 380, "role": "电池接口 PH2.0-2P" },
+    { "ref": "SW1", "lcsc": "C22435662", "x": 650,  "y": 380, "role": "电源拨动开关" },
+    { "ref": "C1",  "lcsc": "C180486",  "x": 860,  "y": 380, "role": "VSYS 储能 10uF" },
+    { "ref": "U2",  "lcsc": "C90760",   "x": 350,  "y": 160, "role": "LMC555 CMOS 定时器" },
+    { "ref": "C2",  "lcsc": "C125205",  "x": 150,  "y": 220, "role": "555 电源去耦 100nF" },
+    { "ref": "C4",  "lcsc": "C125205",  "x": 150,  "y": 120, "role": "CV 滤波 100nF" },
+    { "ref": "R6",  "lcsc": "C2889366", "x": 600,  "y": 260, "role": "RA 10k" },
+    { "ref": "R7",  "lcsc": "C176147",  "x": 600,  "y": 180, "role": "RB 47k" },
+    { "ref": "C3",  "lcsc": "C19704",   "x": 770,  "y": 200, "role": "定时电容 22uF" },
+    { "ref": "R8",  "lcsc": "C176147",  "x": 600,  "y": 100, "role": "输出 RC 滤波 47k" },
+    { "ref": "C5",  "lcsc": "C19704",   "x": 770,  "y": 80,  "role": "滤波电容 22uF" },
+    { "ref": "Q1",  "lcsc": "C20917",   "x": 920,  "y": 100, "role": "AO3400A 驱动 MOS" },
+    { "ref": "D3",  "lcsc": "C2889166", "x": 1060, "y": 200, "role": "呼吸灯 LED 红" },
+    { "ref": "R9",  "lcsc": "C107696",  "x": 1060, "y": 100, "role": "LED 限流 220R" }
+  ],
+  "nets": {
+    "J1.A1B12": "GND", "J1.A4B9": "VBUS", "J1.A5": "CC1", "J1.B5": "CC2",
+    "J1.B4A9": "VBUS", "J1.B1A12": "GND",
+    "J1.1": "GND", "J1.2": "GND", "J1.3": "GND", "J1.4": "GND",
+
+    "R1.1": "CC1", "R1.2": "GND",
+    "R2.1": "CC2", "R2.2": "GND",
+
+    "U1.2": "PROG", "U1.3": "GND", "U1.4": "VBUS", "U1.5": "BAT",
+    "U1.6": "STDBY", "U1.7": "CHRG", "U1.8": "VBUS", "U1.9": "GND",
+
+    "R3.1": "PROG", "R3.2": "GND",
+    "R4.1": "VBUS", "R4.2": "CHRG_A",
+    "D1.2": "CHRG_A", "D1.1": "CHRG",
+    "R5.1": "VBUS", "R5.2": "STDBY_A",
+    "D2.1": "STDBY_A", "D2.2": "STDBY",
+
+    "J2.1": "BAT", "J2.2": "GND", "J2.3": "GND", "J2.4": "GND",
+
+    "SW1.1": "VSYS", "SW1.2": "BAT",
+    "SW1.4": "GND", "SW1.5": "GND", "SW1.6": "GND", "SW1.7": "GND",
+
+    "C1.1": "VSYS", "C1.2": "GND",
+
+    "U2.1": "GND", "U2.2": "TIMING", "U2.3": "OUT", "U2.4": "VSYS",
+    "U2.5": "CV", "U2.6": "TIMING", "U2.7": "DISCH", "U2.8": "VSYS",
+
+    "C2.1": "VSYS", "C2.2": "GND",
+    "C4.1": "CV", "C4.2": "GND",
+    "R6.1": "VSYS", "R6.2": "DISCH",
+    "R7.1": "DISCH", "R7.2": "TIMING",
+    "C3.1": "TIMING", "C3.2": "GND",
+    "R8.1": "OUT", "R8.2": "GATE",
+    "C5.1": "GATE", "C5.2": "GND",
+
+    "Q1.1": "GATE", "Q1.2": "GND", "Q1.3": "LED_C",
+    "D3.2": "LED_A", "D3.1": "LED_C",
+    "R9.1": "VSYS", "R9.2": "LED_A"
+  },
+  "noConnect": ["J1.B8", "J1.B7", "J1.A6", "J1.A7", "J1.B6", "J1.A8", "U1.1", "SW1.3"],
+  "board": { "widthMm": 50, "heightMm": 35 },
+  "stubLength": 20
+}

@@ -1,0 +1,25 @@
+{
+  "name": "usbc-dual-led",
+  "title": "Type-C 供电双 LED 板",
+  "project": { "friendlyName": "USB-C双LED", "projectName": "UsbCDualLed" },
+  "components": [
+    { "ref": "J1", "lcsc": "C165948", "x": 200, "y": 600, "role": "Type-C 16P 母座" },
+    { "ref": "R1", "lcsc": "C269716", "x": 80,  "y": 440, "role": "CC1 下拉 5.1k" },
+    { "ref": "R2", "lcsc": "C269716", "x": 80,  "y": 360, "role": "CC2 下拉 5.1k" },
+    { "ref": "R3", "lcsc": "C107696", "x": 520, "y": 520, "role": "LED1 限流 220R" },
+    { "ref": "D1", "lcsc": "C2889166", "x": 720, "y": 520, "role": "LED1 红" },
+    { "ref": "R4", "lcsc": "C107696", "x": 520, "y": 400, "role": "LED2 限流 220R" },
+    { "ref": "D2", "lcsc": "C2843416", "x": 720, "y": 400, "role": "LED2 绿" }
+  ],
+  "nets": {
+    "J1.A1B12": "GND", "J1.A4B9": "VBUS", "J1.B4A9": "VBUS", "J1.B1A12": "GND",
+    "J1.1": "GND", "J1.2": "GND", "J1.3": "GND", "J1.4": "GND",
+    "J1.A5": "CC1", "J1.B5": "CC2",
+    "R1.1": "CC1", "R1.2": "GND", "R2.1": "CC2", "R2.2": "GND",
+    "R3.1": "VBUS", "R3.2": "LED1_A", "D1.2": "LED1_A", "D1.1": "GND",
+    "R4.1": "VBUS", "R4.2": "LED2_A", "D2.1": "LED2_A", "D2.2": "GND"
+  },
+  "noConnect": ["J1.B8", "J1.B7", "J1.A6", "J1.A7", "J1.B6", "J1.A8"],
+  "board": { "widthMm": 25, "heightMm": 20 },
+  "stubLength": 20
+}
