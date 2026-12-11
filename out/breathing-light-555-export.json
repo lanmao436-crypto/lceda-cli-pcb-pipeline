@@ -1,9 +1,9 @@
 [
   {
     "tag": "gerber",
-    "name": "breathing-light-555-Gerber",
-    "size": 267231,
-    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-export\\breathing-light-555-Gerber"
+    "name": "breathing-light-555-Gerber.zip",
+    "size": 267014,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-export\\breathing-light-555-Gerber.zip"
   },
   {
     "tag": "bom",
@@ -13,8 +13,8 @@
   },
   {
     "tag": "pnp",
-    "name": "breathing-light-555-PickAndPlace",
-    "size": 10222,
-    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-export\\breathing-light-555-PickAndPlace"
+    "name": "breathing-light-555-PickAndPlace.csv",
+    "size": 10228,
+    "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\breathing-light-555-export\\breathing-light-555-PickAndPlace.csv"
   }
 ]

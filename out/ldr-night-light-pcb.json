@@ -5,17 +5,17 @@
   "imported": true,
   "compCount": 9,
   "compExtent": {
-    "minX": 57.531000000000034,
-    "minY": -907.3978139626931,
-    "maxX": 969.371000000002,
-    "maxY": -319.94939999999974
+    "minX": 134.8059,
+    "minY": -1709.0924,
+    "maxX": 656.1086,
+    "maxY": -1329.3589
   },
   "boardSizeMil": {
     "W": 1181.1024,
     "H": 984.252,
-    "x0": -77,
-    "y0": -1106
+    "x0": -195,
+    "y0": -2011
   },
-  "outlineCreated": "49435307aecd6fd9",
+  "outlineExisted": true,
   "outlineCount": 1
 }

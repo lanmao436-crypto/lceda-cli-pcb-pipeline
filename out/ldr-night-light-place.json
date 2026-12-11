@@ -5,63 +5,63 @@
       "lcsc": "C165948",
       "device": "TYPE-C-31-M-12",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "4e7003885a0b5a98"
+      "primitiveId": "9046df4484337da6"
     },
     {
       "ref": "R1",
       "lcsc": "C269716",
       "device": "RMC06035.1K1%N",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "c7ef345c0498ee3f"
+      "primitiveId": "222171d19dc585b7"
     },
     {
       "ref": "R2",
       "lcsc": "C269716",
       "device": "RMC06035.1K1%N",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "df2311f09a213663"
+      "primitiveId": "6521b1e4be4b33de"
     },
     {
       "ref": "R3",
       "lcsc": "C176147",
       "device": "QR0603F47K0P05Z",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "33fac393595e20b2"
+      "primitiveId": "f3d16afcd0711222"
     },
     {
       "ref": "R5",
       "lcsc": "C125627",
       "device": "GL5528",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "8f7527be54b76d50"
+      "primitiveId": "314d4cb6e90e0341"
     },
     {
       "ref": "Q1",
       "lcsc": "C20917",
       "device": "AO3400A_C20917",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "b33aa0d17ea9189a"
+      "primitiveId": "65ff81ec19361fca"
     },
     {
       "ref": "R4",
       "lcsc": "C107696",
       "device": "RC0603FR-07220RL",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "f082d33fa11dfdf6"
+      "primitiveId": "f75b2f4c8a168145"
     },
     {
       "ref": "D1",
       "lcsc": "C2889166",
       "device": "EC04-0805QRC/E-AV",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "ced60bf8ea16f22d"
+      "primitiveId": "bbcb4f830055d821"
     },
     {
       "ref": "C1",
       "lcsc": "C125205",
       "device": "CT41G-0603-2X1-50V-0.1uF-K(N)",
       "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
-      "primitiveId": "8e204817dbb156cb"
+      "primitiveId": "845d4f253293e1b7"
     }
   ],
   "failed": []

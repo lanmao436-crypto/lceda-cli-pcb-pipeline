@@ -2,7 +2,7 @@
   {
     "tag": "gerber",
     "name": "usbc-dual-led-Gerber.zip",
-    "size": 94317,
+    "size": 94655,
     "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-export\\usbc-dual-led-Gerber.zip"
   },
   {
@@ -14,7 +14,7 @@
   {
     "tag": "pnp",
     "name": "usbc-dual-led-PickAndPlace.csv",
-    "size": 3068,
+    "size": 3042,
     "path": "C:\\Users\\LOGH\\Documents\\Qoder\\2026-12-09\\ea34c024\\out\\usbc-dual-led-export\\usbc-dual-led-PickAndPlace.csv"
   }
 ]

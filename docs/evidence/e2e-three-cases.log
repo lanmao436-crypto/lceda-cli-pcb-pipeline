@@ -1,0 +1,38 @@
+
+== breathing-light-555 ==
+  PASS  创建工程与板子
+  PASS  清空原理图
+  PASS  放置 23 个器件
+  PASS  连线 73 条且无短接
+  PASS  原理图 DRC 无错误且网表与规格一致
+  PASS  导入 PCB 23 个器件并建板框
+  PASS  自动布局完成
+  PASS  自动布线完成
+  PASS  飞线清零且 PCB DRC 通过
+  PASS  导出 Gerber / BOM / 坐标文件
+
+== usbc-dual-led ==
+  PASS  创建工程与板子
+  PASS  清空原理图
+  PASS  放置 7 个器件
+  PASS  连线 22 条且无短接
+  PASS  原理图 DRC 无错误且网表与规格一致
+  PASS  导入 PCB 7 个器件并建板框
+  PASS  自动布局完成
+  PASS  自动布线完成
+  PASS  飞线清零且 PCB DRC 通过
+  PASS  导出 Gerber / BOM / 坐标文件
+
+== ldr-night-light ==
+  PASS  创建工程与板子
+  PASS  清空原理图
+  PASS  放置 9 个器件
+  PASS  连线 27 条且无短接
+  PASS  原理图 DRC 无错误且网表与规格一致
+  PASS  导入 PCB 9 个器件并建板框
+  PASS  自动布局完成
+  PASS  自动布线完成
+  PASS  飞线清零且 PCB DRC 通过
+  PASS  导出 Gerber / BOM / 坐标文件
+
+全部通过
