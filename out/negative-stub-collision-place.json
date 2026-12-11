@@ -1,0 +1,68 @@
+{
+  "placed": [
+    {
+      "ref": "J1",
+      "lcsc": "C165948",
+      "device": "TYPE-C-31-M-12",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "35ee24b963c7307e"
+    },
+    {
+      "ref": "R1",
+      "lcsc": "C269716",
+      "device": "RMC06035.1K1%N",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "814db69fbd6cc05a"
+    },
+    {
+      "ref": "R2",
+      "lcsc": "C269716",
+      "device": "RMC06035.1K1%N",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "96b4e17d888bdba7"
+    },
+    {
+      "ref": "R3",
+      "lcsc": "C176147",
+      "device": "QR0603F47K0P05Z",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "d21497526b0b3c25"
+    },
+    {
+      "ref": "R5",
+      "lcsc": "C125627",
+      "device": "GL5528",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "67b5bfb092af375f"
+    },
+    {
+      "ref": "Q1",
+      "lcsc": "C20917",
+      "device": "AO3400A_C20917",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "06f9d2a0f855e037"
+    },
+    {
+      "ref": "R4",
+      "lcsc": "C107696",
+      "device": "RC0603FR-07220RL",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "dd8c291f9c350d26"
+    },
+    {
+      "ref": "D1",
+      "lcsc": "C2889166",
+      "device": "EC04-0805QRC/E-AV",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "f440ab3686610d0f"
+    },
+    {
+      "ref": "C1",
+      "lcsc": "C125205",
+      "device": "CT41G-0603-2X1-50V-0.1uF-K(N)",
+      "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+      "primitiveId": "f1fd4591d778ffab"
+    }
+  ],
+  "failed": []
+}

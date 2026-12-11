@@ -1,0 +1,276 @@
+{
+  "wires": 0,
+  "noconnect": 0,
+  "errors": [],
+  "conflicts": [
+    {
+      "a": "R3.2",
+      "b": "R4.1",
+      "why": "wire endpoint on other wire @540,560"
+    },
+    {
+      "a": "R3.2",
+      "b": "R4.1",
+      "why": "wire endpoint on other wire @740,560"
+    },
+    {
+      "a": "R4.1",
+      "b": "R3.2",
+      "why": "wire endpoint on other wire @740,560"
+    },
+    {
+      "a": "R4.1",
+      "b": "R3.2",
+      "why": "wire endpoint on other wire @540,560"
+    },
+    {
+      "a": "R4.2",
+      "b": "D1.1",
+      "why": "wire endpoint on other wire @780,560"
+    },
+    {
+      "a": "D1.1",
+      "b": "R4.2",
+      "why": "wire endpoint on other wire @960,560"
+    },
+    {
+      "a": "R3.2",
+      "b": "R4.1",
+      "why": "wire crosses pin @740,560"
+    },
+    {
+      "a": "R4.2",
+      "b": "D1.1",
+      "why": "wire crosses pin @960,560"
+    },
+    {
+      "a": "R4.1",
+      "b": "R3.2",
+      "why": "wire crosses pin @540,560"
+    },
+    {
+      "a": "D1.1",
+      "b": "R4.2",
+      "why": "wire crosses pin @780,560"
+    }
+  ],
+  "pins": {
+    "J1": [
+      {
+        "num": "A1B12",
+        "x": 165,
+        "y": 675,
+        "side": "left"
+      },
+      {
+        "num": "A4B9",
+        "x": 165,
+        "y": 665,
+        "side": "left"
+      },
+      {
+        "num": "B8",
+        "x": 165,
+        "y": 655,
+        "side": "left"
+      },
+      {
+        "num": "A5",
+        "x": 165,
+        "y": 645,
+        "side": "left"
+      },
+      {
+        "num": "B7",
+        "x": 165,
+        "y": 635,
+        "side": "left"
+      },
+      {
+        "num": "A6",
+        "x": 165,
+        "y": 625,
+        "side": "left"
+      },
+      {
+        "num": "A7",
+        "x": 165,
+        "y": 615,
+        "side": "left"
+      },
+      {
+        "num": "B6",
+        "x": 165,
+        "y": 605,
+        "side": "left"
+      },
+      {
+        "num": "A8",
+        "x": 165,
+        "y": 595,
+        "side": "left"
+      },
+      {
+        "num": "B5",
+        "x": 165,
+        "y": 585,
+        "side": "left"
+      },
+      {
+        "num": "B4A9",
+        "x": 165,
+        "y": 575,
+        "side": "left"
+      },
+      {
+        "num": "B1A12",
+        "x": 165,
+        "y": 565,
+        "side": "left"
+      },
+      {
+        "num": "4",
+        "x": 235,
+        "y": 595,
+        "side": "right"
+      },
+      {
+        "num": "3",
+        "x": 235,
+        "y": 585,
+        "side": "right"
+      },
+      {
+        "num": "2",
+        "x": 235,
+        "y": 575,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 235,
+        "y": 565,
+        "side": "right"
+      }
+    ],
+    "R1": [
+      {
+        "num": "2",
+        "x": 100,
+        "y": 450,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 60,
+        "y": 450,
+        "side": "left"
+      }
+    ],
+    "R2": [
+      {
+        "num": "2",
+        "x": 100,
+        "y": 370,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 60,
+        "y": 370,
+        "side": "left"
+      }
+    ],
+    "R3": [
+      {
+        "num": "2",
+        "x": 540,
+        "y": 560,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 500,
+        "y": 560,
+        "side": "left"
+      }
+    ],
+    "R5": [
+      {
+        "num": "2",
+        "x": 540,
+        "y": 415,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 500,
+        "y": 415,
+        "side": "left"
+      }
+    ],
+    "Q1": [
+      {
+        "num": "3",
+        "x": 770,
+        "y": 440,
+        "side": "top"
+      },
+      {
+        "num": "1",
+        "x": 740,
+        "y": 420,
+        "side": "left"
+      },
+      {
+        "num": "2",
+        "x": 770,
+        "y": 400,
+        "side": "bottom"
+      }
+    ],
+    "R4": [
+      {
+        "num": "2",
+        "x": 780,
+        "y": 560,
+        "side": "right"
+      },
+      {
+        "num": "1",
+        "x": 740,
+        "y": 560,
+        "side": "left"
+      }
+    ],
+    "D1": [
+      {
+        "num": "1",
+        "x": 960,
+        "y": 560,
+        "side": "left"
+      },
+      {
+        "num": "2",
+        "x": 1000,
+        "y": 560,
+        "side": "right"
+      }
+    ],
+    "C1": [
+      {
+        "num": "1",
+        "x": 965,
+        "y": 420,
+        "side": "left"
+      },
+      {
+        "num": "2",
+        "x": 995,
+        "y": 420,
+        "side": "right"
+      }
+    ]
+  },
+  "planned": 27
+}

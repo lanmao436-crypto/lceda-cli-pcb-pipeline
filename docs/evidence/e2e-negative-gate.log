@@ -1,0 +1,10 @@
+
+== negative-stub-collision ==
+  PASS  创建工程与板子
+  PASS  清空原理图
+  PASS  放置 9 个器件
+  FAIL  连线 27 条且无短接
+        {"errors":[],"conflicts":[{"a":"R3.2","b":"R4.1","why":"wire endpoint on other wire @540,560"},{"a":"R3.2","b":"R4.1","why":"wire endpoint on other wire @740,560"},{"a":"R4.1","b":"R3.2","why":"wire endpoint on other wire @740,560"},{"a":"R4.1","b":"R3.2","why":"wire endpoint on other wire @540,560"},{"a":"R4.2","b":"D1.1","why":"wire endpoint on other wire @780,560"},{"a":"D1.1","b":"R4.2","why":"wire endpoint on other wire @960,560"},{"a":"R3.2","b":"R4.1","why":"wire crosses pin @740,560"},{"a":"R4.2","b":"D1.1","why":"wire crosses pin @960,560"},{"a":"R4.1","b":"R3.2","why":"wire crosses pin @540,560"},{"a":"D1.1","b":"R4.2","why":"wire crosses pin @780,560"}]}
+  STOP  闸门在「连线 27 条且无短接」拦停，后续阶段未执行，未导出任何制造文件
+
+1 项未通过

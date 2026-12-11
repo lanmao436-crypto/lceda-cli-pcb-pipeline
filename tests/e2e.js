@@ -35,10 +35,17 @@ function main() {
     : fs.readdirSync(path.join(ROOT, 'designs')).filter(f => f.endsWith('.json')).map(f => path.join(ROOT, 'designs', f));
 
   let failed = 0;
+  const GATE_STOP = Symbol('gate-stop');
   for (const file of specs) {
     const spec = JSON.parse(fs.readFileSync(file, 'utf8'));
     const checks = [];
-    const check = (label, ok, detail) => checks.push({ label, ok: !!ok, detail });
+    let stoppedAt = null;
+    // 闸门：任何一项不通过就抛 GATE_STOP，后续阶段不再执行，也不会导出制造文件。
+    const check = (label, ok, detail) => {
+      checks.push({ label, ok: !!ok, detail });
+      if (!ok) { stoppedAt = label; throw GATE_STOP; }
+    };
+    const note = (label, ok, detail) => checks.push({ label, ok: !!ok, detail });
 
     try {
       const created = phase(file, 'new');
@@ -82,7 +89,7 @@ function main() {
       const exported = phase(file, 'export');
       check('导出 Gerber / BOM / 坐标文件', exported.length === 3 && exported.every(f => !f.err), JSON.stringify(exported));
     } catch (e) {
-      check('执行过程无异常', false, String(e && e.message ? e.message : e).slice(0, 500));
+      if (e !== GATE_STOP) note('执行过程无异常', false, String(e && e.message ? e.message : e).slice(0, 500));
     } finally {
       try { phase(file, 'close'); } catch (e) { /* 会话可能已失效 */ }
     }
@@ -93,6 +100,7 @@ function main() {
       console.log(`  ${c.ok ? 'PASS' : 'FAIL'}  ${c.label}`);
       if (!c.ok) console.log('        ' + c.detail);
     }
+    if (stoppedAt) console.log(`  STOP  闸门在「${stoppedAt}」拦停，后续阶段未执行，未导出任何制造文件`);
   }
 
   console.log(failed === 0 ? '\n全部通过' : `\n${failed} 项未通过`);
